@@ -1,0 +1,62 @@
+
+  Dropping all tables  164.94ms DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table  11.59ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_users_table  72.38ms DONE
+  0001_01_01_000001_create_cache_table  82.59ms DONE
+  0001_01_01_000002_create_jobs_table  113.78ms DONE
+  2026_03_17_050233_create_clinics_table  72.82ms DONE
+  2026_03_17_050233_create_subscription_plans_table  7.84ms DONE
+  2026_03_17_050234_create_payments_table  42.06ms DONE
+  2026_03_17_050234_create_subscriptions_table  36.29ms DONE
+  2026_03_17_050235_create_activity_logs_table  35.67ms DONE
+  2026_03_17_050235_create_invoices_table  55.35ms DONE
+  2026_03_17_050236_create_api_logs_table  22.85ms DONE
+  2026_03_17_050236_create_error_logs_table  20.10ms DONE
+  2026_03_17_085631_add_role_and_status_to_users_table  30.39ms DONE
+  2026_03_17_091335_add_severity_and_details_to_log_tables  151.52ms DONE
+  2026_03_17_165500_create_permission_tables  148.19ms DONE
+  2026_03_19_084351_add_username_to_users_table  33.92ms DONE
+  2026_03_19_100000_add_extra_fields_to_users_table  81.98ms DONE
+  2026_03_19_100001_create_audit_logs_table  4.44ms DONE
+  2026_04_08_062542_add_owner_details_to_clinics_table  68.17ms DONE
+  2026_04_08_065232_make_subdomain_nullable_in_clinics_table  17.06ms DONE
+  2026_04_08_093957_create_doctors_table  42.68ms DONE
+  2026_04_08_094000_create_patients_table  26.27ms DONE
+  2026_04_08_094002_create_appointments_table  55.15ms DONE
+  2026_04_08_094004_create_app_settings_table  20.55ms DONE
+
+
+   INFO  Seeding database.  
+
+  Database\Seeders\RolesAndPermissionsSeeder  RUNNING  
+✅ Roles, Permissions and Super Admin user seeded!
+  Database\Seeders\RolesAndPermissionsSeeder  541 ms DONE  
+
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[42S22]: Column not found: 1054 Unknown column 'transaction_id' in 'field list' (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: Clinic_appointment_system, SQL: insert into `payments` (`clinic_id`, `amount`, `status`, `gateway`, `transaction_id`, `created_at`, `updated_at`) values (1, 128, completed, stripe, tx_SVSSMfqYzK, 2026-04-08 10:02:20, 2026-04-08 10:02:20))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:47
+      PDOException::("SQLSTATE[42S22]: Column not found: 1054 Unknown column 'transaction_id' in 'field list'")
+
+  2   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:47
+      PDO::prepare("insert into `payments` (`clinic_id`, `amount`, `status`, `gateway`, `transaction_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?)")
+

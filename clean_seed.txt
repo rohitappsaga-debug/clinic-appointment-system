@@ -1,0 +1,7 @@
+
+   INFO  Seeding database.  
+
+  Database\Seeders\RolesAndPermissionsSeeder  RUNNING  
+✅ Roles, Permissions and Super Admin user seeded!
+  Database\Seeders\RolesAndPermissionsSeeder  351 ms DONE  
+
