@@ -1,59 +1,120 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Clinic Appointment System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive Clinic Appointment and Management System built with Laravel, Livewire, and Tailwind CSS. The application supports a multi-tenant structure to handle system administration, individual clinics, and doctor operations efficiently.
 
-## About Laravel
+## Core Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The system provides tailored experiences based on user roles, including:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Super Admin
+- **Dashboard & Analytics:** Platform-wide oversight and monitoring.
+- **Clinic Management:** Register, approve, and oversee multiple clinics.
+- **User Management:** Manage roles and permissions for system users using Spatie Permissions.
+- **Payments & Reports:** Track financial transactions, subscriptions, and platform analytical reports.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Clinic Admin
+- **Clinic Dashboard:** Insight into daily clinic operations.
+- **Appointment & Queue Management:** Schedule appointments and oversee the live patient queue.
+- **Staff & Doctor Management:** Manage receptionists, clinic staff, and doctor profiles.
+- **Patient Records:** Maintain secure patient histories and information.
+- **Billing & Prescriptions:** Handle invoicing, billing, and clinical prescriptions.
 
-## Learning Laravel
+### Doctor
+- **Doctor Dashboard:** Personalized view of daily schedules and pending tasks.
+- **Schedule Management:** Manage availability and working hours.
+- **Appointments & Patients:** View upcoming appointments, previous visit logs, and patient details.
+- **Prescriptions:** Write and issue digital medical prescriptions.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend:** Laravel 12 / PHP 8.5
+- **Frontend Stack:** Livewire 4, Tailwind CSS 4, Vite
+- **Database & Services:** MySQL
+- **Role Management:** Spatie Laravel Permission
+- **Visualizations:** Chart.js
 
-## Laravel Sponsors
+## Requirements
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Requirements & Fresh PC Setup
 
-### Premium Partners
+To run this project on a brand new Windows (or macOS/Linux) computer, you will need to install the following software stack:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. **PHP & Database Toolkit:**
+   We recommend installing **[Laravel Herd](https://herd.laravel.com/)** or **[Laragon](https://laragon.org/)**. 
+   - Ensure the active runtime is **PHP 8.2 or higher**.
+   - These toolkits provide the MySQL service required for the database.
+2. **Composer:**
+   - Install **[Composer](https://getcomposer.org/download/)**, the dependency manager for PHP.
+3. **Node.js & NPM:**
+   - Install **[Node.js](https://nodejs.org/)** (LTS version recommended). This is required to compile Tailwind CSS and Vite assets.
+4. **Git:**
+   - Install **[Git](https://git-scm.com/downloads)** to manage version control and clone the repository.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Installation & Setup
 
-## Code of Conduct
+1. **Clone the repository** and navigate to the directory using your terminal:
+   ```bash
+   git clone <repository_url>
+   cd "Clinic Appointment System"
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Install PHP and Node dependencies:**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Security Vulnerabilities
+3. **Environment Setup:**
+   Copy the example environment variables file and generate your application encryption key:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Database Configuration:**
+   - Start your MySQL server (via Herd, Laragon, or XAMPP).
+   - Create a new empty database (e.g., `clinic_saas`).
+   - Open the `.env` file and fill in the database credentials:
+     ```env
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=clinic_saas
+     DB_USERNAME=root
+     DB_PASSWORD=
+     ```
+
+5. **Run Migrations & Seed Default Data:**
+   Run the following command to create all the database tables and populate the system with default roles, demo clinics, and test users:
+   ```bash
+   php artisan migrate --seed
+   ```
+
+6. **Start the Development Server:**
+   This project uses a unified start command via Laravel's composer scripts to run the local dev server, Vite (for frontend assets), and queue listeners simultaneously:
+   ```bash
+   composer run dev
+   ```
+   *Your application will now be accessible at `http://127.0.0.1:8000` (or `http://localhost:8000`).*
+
+---
+
+## Demo Credentials
+
+After running `php artisan migrate --seed`, you can log into the application using the following pre-configured default accounts.
+
+**Super Admin Access:**
+- **Email:** `admin@clinicsaas.com`
+- **Password:** `password`
+
+**Clinic Admin (Owner) Access:**
+- **Email:** `owner1@example.com` (up to `owner5@example.com`)
+- **Password:** `password`
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is proprietary and confidential.
